@@ -24,11 +24,28 @@ private double balance;
     return this.id;
     }
 
-
-
     public double getBalance(){
     return this.balance;
     }
 
+// adding credit
+    public void credit(double amount){
+        this.balance += amount;
+    }
 
+    public void debit(double amount){
+        this.balance -= amount;
+    }
+
+    public  void transferTo(Account another, double amount){
+        //will remove money
+        this.debit(amount);
+        //will add money to "another
+        another.credit(amount);
+    }
+
+
+    public String toString() {
+        return "Account[id=" + this.id + ", balance=" + this.balance + "]";
+    }
 }
